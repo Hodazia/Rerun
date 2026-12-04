@@ -13,6 +13,7 @@ dependencies = [
     "httpx>=0.29.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.4",
     "rich>=15.0.0",
     "sqlalchemy>=2.1.9",
     "starlette>=1.10.0",
