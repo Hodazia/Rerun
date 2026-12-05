@@ -10,6 +10,7 @@ class ConfigModel(BaseModel):
 class ProjectConfig(ConfigModel):
     id: str = Field(default_factory=lambda: str(uuid4()))
     name: str = Field(min_length=1, max_length=128)
+    description: str | None = None
 
 
 class ProxyConfig(ConfigModel):
@@ -17,6 +18,8 @@ class ProxyConfig(ConfigModel):
     port: int = Field(default=8080, ge=1, le=65535)
     request_timeout_seconds: float = Field(default=30.0, gt=0)
     max_connections: int = Field(default=100, ge=1)
+    max_keepalive_connections:int = Field(default=20,ge=1)
+    trust_env:bool = Field(default=False)
 
 
 class RecordingConfig(ConfigModel):

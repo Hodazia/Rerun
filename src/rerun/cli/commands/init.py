@@ -2,11 +2,27 @@ from pathlib import Path
 
 import typer
 from rich.console import Console
+import asyncio
 
 from rerun.config.exceptions import ConfigAlreadyExistsError
 from rerun.config.project import initialize_project
+from rerun.config.discovery import load_project_config
+from rerun.storage.bootstrap import initialize_project_database
 
 console = Console()
+
+async def initialize_storage(
+    project_root: Path,
+    config,
+) -> None:
+
+    database = await initialize_project_database(
+        project_root,
+        config,
+    )
+
+    await database.close()
+
 
 def init_command(
     path: Path = typer.Option(
@@ -20,6 +36,8 @@ def init_command(
 
     try:
         rerun_dir, config = initialize_project(path)
+
+        asyncio.run(initialize_storage(path,config))
 
         console.print()
         console.print("[bold green]ReRun initialized successfully![/bold green]")

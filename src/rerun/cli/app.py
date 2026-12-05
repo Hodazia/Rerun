@@ -5,6 +5,7 @@ from rich.console import Console
 
 from rerun.cli.commands.config import config_app
 from rerun.cli.commands.init import init_command
+from rerun.cli.commands.proxy import proxy_app
 from rerun.config.discovery import load_project_config
 from rerun.config.exceptions import ConfigError
 
@@ -20,7 +21,7 @@ console = Console()
 # Register command groups.
 app.command(name="init")(init_command)
 app.add_typer(config_app, name="config")
-
+app.add_typer(proxy_app, name="proxy")
 
 @app.command()
 def version() -> None:
