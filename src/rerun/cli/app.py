@@ -8,6 +8,13 @@ from rerun.cli.commands.init import init_command
 from rerun.cli.commands.proxy import proxy_app
 from rerun.config.discovery import load_project_config
 from rerun.config.exceptions import ConfigError
+from rerun.cli.commands import recordings, storage
+# from rerun.recording.management import RecordingManagementService
+
+# management_service = RecordingManagementService(
+#     database=database,
+
+# )
 
 
 app = typer.Typer(
@@ -22,6 +29,9 @@ console = Console()
 app.command(name="init")(init_command)
 app.add_typer(config_app, name="config")
 app.add_typer(proxy_app, name="proxy")
+recordings.register(app)
+storage.register(app)
+
 
 @app.command()
 def version() -> None:
