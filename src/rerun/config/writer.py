@@ -2,7 +2,7 @@ import os
 import tempfile
 from pathlib import Path
 
-import yaml
+import yaml  # type: ignore[import-untyped]
 
 from rerun.config.models import RerunConfig
 

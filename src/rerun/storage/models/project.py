@@ -1,17 +1,24 @@
+from __future__ import annotations
+
 from datetime import datetime
+from typing import TYPE_CHECKING
 from uuid import uuid4
 
-from sqlalchemy import DateTime, String, Text 
+from sqlalchemy import DateTime, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from rerun.storage.base import Base
 from rerun.utils.time import utc_now
 
-'''
-A project represents the user's initialized ReRun project. 
-Because we're using one database per project, it will usually contain one project record.
+if TYPE_CHECKING:
+    from rerun.storage.models.recording import RecordingSession
+    from rerun.storage.models.replay import ReplayRun
 
 '''
+A project represents the user's initialized ReRun project.
+Because we're using one database per project, it will usually contain one project record.
+'''
+
 
 class Project(Base):
     __tablename__ = "projects"
@@ -45,13 +52,13 @@ class Project(Base):
         nullable=False,
     )
 
-    recording_sessions: Mapped[list["RecordingSession"]] = relationship(
+    recording_sessions: Mapped[list[RecordingSession]] = relationship(
         back_populates="project",
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
 
-    replay_runs: Mapped[list["ReplayRun"]] = relationship(
+    replay_runs: Mapped[list[ReplayRun]] = relationship(
         back_populates="project",
         cascade="all, delete-orphan",
         passive_deletes=True,

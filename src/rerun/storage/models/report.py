@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 from datetime import datetime
+from typing import TYPE_CHECKING
 from uuid import uuid4
 
 from sqlalchemy import DateTime, ForeignKey, String, Text
@@ -6,6 +9,9 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from rerun.storage.base import Base
 from rerun.utils.time import utc_now
+
+if TYPE_CHECKING:
+    from rerun.storage.models.comparison import ComparisonReport
 
 
 class ReportArtifact(Base):
@@ -39,6 +45,6 @@ class ReportArtifact(Base):
         nullable=False,
     )
 
-    comparison_report: Mapped["ComparisonReport"] = relationship(
+    comparison_report: Mapped[ComparisonReport] = relationship(
         back_populates="artifacts",
     )

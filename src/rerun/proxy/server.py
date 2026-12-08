@@ -12,19 +12,20 @@ def start_proxy_server(
     max_keepalive_connections: int = 20,
     trust_env: bool = False,
     log_level: str = "info",
+    recording_runtime=None,
 ) -> None:
     """
     Start the ReRun reverse proxy server.
 
     The proxy binds to localhost by default.
     """
-
     app = create_proxy_app(
         target_url=target_url,
         timeout_seconds=timeout_seconds,
         max_connections=max_connections,
         max_keepalive_connections=max_keepalive_connections,
         trust_env=trust_env,
+        recording_runtime=recording_runtime,
     )
 
     server_config = uvicorn.Config(
@@ -36,7 +37,4 @@ def start_proxy_server(
         server_header=False,
         date_header=True,
     )
-
-    server = uvicorn.Server(server_config)
-
-    server.run()
+    uvicorn.Server(server_config).run()

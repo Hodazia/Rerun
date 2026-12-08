@@ -1,6 +1,5 @@
 import typer
-import yaml
-
+import yaml  # type: ignore[import-untyped]
 from rich.console import Console
 from rich.syntax import Syntax
 

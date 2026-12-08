@@ -1,11 +1,11 @@
 from pathlib import Path
-from typing import Any 
+from typing import Any
 
-import yaml
+import yaml  # type: ignore[import-untyped]
 from pydantic import ValidationError
 
 from rerun.config.exceptions import ConfigLoadError, ConfigNotFoundError
-from rerun.config.models import RerunConfig 
+from rerun.config.models import RerunConfig
 
 CONFIG_FILENAME = "config.yaml"
 

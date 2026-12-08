@@ -1,9 +1,9 @@
 
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import AsyncIterator
 
-from sqlalchemy import event, text
+from sqlalchemy import event
 from sqlalchemy.engine import URL
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
@@ -13,7 +13,6 @@ from sqlalchemy.ext.asyncio import (
 )
 
 from rerun.storage.base import Base
-
 
 CURRENT_SCHEMA_VERSION = 1
 
@@ -152,10 +151,8 @@ class Database:
         when an exception occurs.
         """
 
-        async with self.session_factory() as session:
-
-            async with session.begin():
-                yield session
+        async with self.session_factory() as session, session.begin():
+            yield session
 
     async def close(self) -> None:
         """Dispose all database connections."""

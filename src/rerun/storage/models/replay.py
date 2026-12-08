@@ -1,21 +1,28 @@
+from __future__ import annotations
+
 from datetime import datetime
+from typing import TYPE_CHECKING, Any
 from uuid import uuid4
-from typing import Any
 
 from sqlalchemy import (
+    JSON,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
-    JSON,
     String,
     Text,
-    Float,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from rerun.storage.base import Base
 from rerun.utils.time import utc_now
+
+if TYPE_CHECKING:
+    from rerun.storage.models.comparison import ComparisonReport
+    from rerun.storage.models.project import Project
+    from rerun.storage.models.recording import Recording, RecordingSession
 
 
 class ReplayRun(Base):
@@ -107,21 +114,21 @@ class ReplayRun(Base):
         nullable=False,
     )
 
-    project: Mapped["Project"] = relationship(
+    project: Mapped[Project] = relationship(
         back_populates="replay_runs",
     )
 
-    source_session: Mapped["RecordingSession"] = relationship(
+    source_session: Mapped[RecordingSession] = relationship(
         back_populates="replay_runs",
     )
 
-    results: Mapped[list["ReplayResult"]] = relationship(
+    results: Mapped[list[ReplayResult]] = relationship(
         back_populates="replay_run",
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
 
-    comparison_reports: Mapped[list["ComparisonReport"]] = relationship(
+    comparison_reports: Mapped[list[ComparisonReport]] = relationship(
         back_populates="replay_run",
     )
 
@@ -201,11 +208,11 @@ class ReplayResult(Base):
         nullable=True,
     )
 
-    replay_run: Mapped["ReplayRun"] = relationship(
+    replay_run: Mapped[ReplayRun] = relationship(
         back_populates="results",
     )
 
-    recording: Mapped["Recording"] = relationship(
+    recording: Mapped[Recording] = relationship(
         back_populates="replay_results",
     )
 

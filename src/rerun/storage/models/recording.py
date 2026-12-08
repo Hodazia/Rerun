@@ -1,18 +1,32 @@
-from datetime import datetime
-from uuid import uuid4
-from typing import Any
+from __future__ import annotations
 
-from sqlalchemy import DateTime,ForeignKey,Index,Integer,JSON, String, Text , Float
+from datetime import datetime
+from typing import TYPE_CHECKING, Any
+from uuid import uuid4
+
+from sqlalchemy import (
+    JSON,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from rerun.storage.base import Base
 from rerun.utils.time import utc_now
 
+if TYPE_CHECKING:
+    from rerun.storage.models.project import Project
+    from rerun.storage.models.replay import ReplayResult, ReplayRun
+
 '''
 - RecordingSession: one continuous recording period.
 - Recording: one individual HTTP request-response exchange.
 A session containing 5,000 requests will have one recording_sessions row and 5,000 recordings rows.
-
 '''
 
 
@@ -88,17 +102,17 @@ class RecordingSession(Base):
         nullable=False,
     )
 
-    project: Mapped["Project"] = relationship(
+    project: Mapped[Project] = relationship(
         back_populates="recording_sessions",
     )
 
-    recordings: Mapped[list["Recording"]] = relationship(
+    recordings: Mapped[list[Recording]] = relationship(
         back_populates="recording_session",
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
 
-    replay_runs: Mapped[list["ReplayRun"]] = relationship(
+    replay_runs: Mapped[list[ReplayRun]] = relationship(
         back_populates="source_session",
     )
 
@@ -206,11 +220,11 @@ class Recording(Base):
         nullable=False,
     )
 
-    recording_session: Mapped["RecordingSession"] = relationship(
+    recording_session: Mapped[RecordingSession] = relationship(
         back_populates="recordings",
     )
 
-    replay_results: Mapped[list["ReplayResult"]] = relationship(
+    replay_results: Mapped[list[ReplayResult]] = relationship(
         back_populates="recording",
     )
 
@@ -227,4 +241,3 @@ class Recording(Base):
             "started_at",
         ),
     )
-

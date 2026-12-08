@@ -1,6 +1,9 @@
 from collections.abc import AsyncIterator
+
 import httpx
+
 from rerun.proxy.headers import filter_request_headers
+
 
 class ForwardingClient:
     """

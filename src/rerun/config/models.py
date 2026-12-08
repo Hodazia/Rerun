@@ -1,7 +1,8 @@
 from typing import Literal
 from uuid import uuid4
 
-from pydantic import BaseModel, Field,ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
 
 class ConfigModel(BaseModel):
     model_config = ConfigDict(extra="forbid",validate_assignment=True)
@@ -28,6 +29,13 @@ class RecordingConfig(ConfigModel):
     excluded_paths: list[str] = Field(
         default_factory=lambda: ["/health", "/metrics"]
     )
+    excluded_methods: list[str] = Field(default_factory=list)
+    included_paths: list[str] = Field(default_factory=list)
+    excluded_status_codes: list[int] = Field(default_factory=list)
+    included_content_types: list[str] = Field(default_factory=list)
+    sample_percent: float = Field(default=100.0, gt=0, le=100)
+    failure_policy: Literal["fail_open", "fail_closed"] = "fail_open"
+
 
 
 class ReplayConfig(ConfigModel):
@@ -35,6 +43,12 @@ class ReplayConfig(ConfigModel):
     timeout_seconds: float = Field(default=15.0, gt=0)
     requests_per_second: float | None = Field(default=None, gt=0)
     allow_destructive_methods: bool = False
+    allowed_target_prefixes: list[str] = Field(
+        default_factory=lambda: ["http://localhost", "http://127.0.0.1", "https://localhost", "https://127.0.0.1"]
+    )
+    destructive_methods: list[str] = Field(
+        default_factory=lambda: ["POST", "PUT", "PATCH", "DELETE"]
+    )
 
 
 class ComparisonConfig(ConfigModel):
@@ -65,6 +79,8 @@ class SecurityConfig(ConfigModel):
         ]
     )
 
+    allow_external_proxy_binding: bool = False
+
 
 class StorageConfig(ConfigModel):
     database_filename: str = "rerun.db"
@@ -72,6 +88,7 @@ class StorageConfig(ConfigModel):
     replays_directory: str = "replays"
     comparisons_directory: str = "comparisons"
     reports_directory: str = "reports"
+    exports_directory: str = "exports"
     logs_directory: str = "logs"
 
     @field_validator(
@@ -80,6 +97,7 @@ class StorageConfig(ConfigModel):
         "replays_directory",
         "comparisons_directory",
         "reports_directory",
+        "exports_directory",
         "logs_directory",
     )
     @classmethod

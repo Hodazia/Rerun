@@ -1,9 +1,11 @@
 from pathlib import Path
+
 from sqlalchemy import select
 
 from rerun.config.models import RerunConfig
 from rerun.storage.database import Database
 from rerun.storage.models import Project
+
 
 async def initialize_project_database(project_root: Path, config: RerunConfig) -> Database:
     """

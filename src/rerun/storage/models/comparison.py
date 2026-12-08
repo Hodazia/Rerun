@@ -1,13 +1,15 @@
+from __future__ import annotations
+
 from datetime import datetime
+from typing import TYPE_CHECKING, Any
 from uuid import uuid4
-from typing import Any
 
 from sqlalchemy import (
+    JSON,
     DateTime,
     ForeignKey,
     Index,
     Integer,
-    JSON,
     String,
     Text,
 )
@@ -15,6 +17,10 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from rerun.storage.base import Base
 from rerun.utils.time import utc_now
+
+if TYPE_CHECKING:
+    from rerun.storage.models.replay import ReplayRun
+    from rerun.storage.models.report import ReportArtifact
 
 
 class ComparisonReport(Base):
@@ -98,17 +104,17 @@ class ComparisonReport(Base):
         nullable=False,
     )
 
-    replay_run: Mapped["ReplayRun"] = relationship(
+    replay_run: Mapped[ReplayRun] = relationship(
         back_populates="comparison_reports",
     )
 
-    differences: Mapped[list["ComparisonDifference"]] = relationship(
+    differences: Mapped[list[ComparisonDifference]] = relationship(
         back_populates="comparison_report",
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
 
-    artifacts: Mapped[list["ReportArtifact"]] = relationship(
+    artifacts: Mapped[list[ReportArtifact]] = relationship(
         back_populates="comparison_report",
         cascade="all, delete-orphan",
         passive_deletes=True,
@@ -181,6 +187,6 @@ class ComparisonDifference(Base):
         nullable=False,
     )
 
-    comparison_report: Mapped["ComparisonReport"] = relationship(
+    comparison_report: Mapped[ComparisonReport] = relationship(
         back_populates="differences",
     )
